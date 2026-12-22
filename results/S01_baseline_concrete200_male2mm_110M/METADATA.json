@@ -1,0 +1,36 @@
+{
+  "scenario_id": "S01_baseline_concrete200_male2mm_110M",
+  "category": "baseline",
+  "archived_at": "2026-12-21 17:20:53",
+  "note": "Kich ban goc chuan: Phong 4770x4170 (A=2485 > B=2285), WC 1475x1500 (tim tuong), toan bo tuong be tong 200 mm kin tran 3 m, hinh nom nam 2x2x5 mm (da ~2 mm, 3.56-4.08 kg, tong ~71-72 kg), 110 trieu photon (16 luong), thai tru sinh hoc thuc te, uong thuoc 09:00 sang Ngay 1.",
+  "parameters": {
+    "room_geometry": "Main 4770x4170 mm (A=2485 > B=2285), WC 1475x1500 mm (wall centerlines), H=3000 mm",
+    "shielding": "All walls/partition/floor/ceiling: 200 mm G4_CONCRETE (rho=2.30 g/cm3); Main door 3 mm Pb; WC door 40 mm wood",
+    "phantom": "Male BuiltinVoxel 2x2x5 mm^3 (Skin ~2 mm: 3.56 kg stand / 4.08 kg sit; Total: 71.88 / 70.92 kg)",
+    "source": "Full 23-line I-131 ICRP 107 (Y=1.05749); Organ weights: 15% thyroid, 15% bladder, 5% stomach, 5% salivary, 60% whole-body",
+    "macro_file": "macros/run_all_configs.mac",
+    "schedule_file": "data/schedule_48h.json",
+    "n_configs": 28,
+    "n_organ_csvs": 28,
+    "total_room_photons": 108000000,
+    "kgamma_photons": 2000000,
+    "total_photons": 110000000
+  },
+  "kgamma_validation": {
+    "verdict": "PASS",
+    "gamma_delta_sim": "0.0519135",
+    "diff_ref_pct": "-0.548876",
+    "gamma_hstar10_sim": "0.0657857",
+    "gamma_tissue_cpe_sim": "0.0596533"
+  },
+  "primary_48h_results_THW_16h_OptionB": {
+    "A_to_B_edep_uSv": "77.696",
+    "A_to_B_edep_err_uSv": "2.108",
+    "A_to_B_tle_uSv": "78.356",
+    "A_to_B_tle_err_uSv": "1.304",
+    "B_to_A_edep_uSv": "76.437",
+    "B_to_A_edep_err_uSv": "1.912",
+    "B_to_A_tle_uSv": "77.440",
+    "B_to_A_tle_err_uSv": "1.056"
+  }
+}

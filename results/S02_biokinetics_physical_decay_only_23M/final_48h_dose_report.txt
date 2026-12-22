@@ -1,0 +1,80 @@
+======================================================================================================
+  BAO CAO TONG HOP MO PHONG GEANT4 - LIEU HIEU DUNG I-131 PHONG CACH LY 2 GIUONG
+  Room: 4770 x 4170 mm (A: 2485 > B: 2285) | WC: 1475 x 1500 mm (tim tuong) | Concrete 200 mm
+  Phantom: Male Voxel 2x2x5 mm^3 (Skin ~2 mm, ~3.6-4.1 kg; Total ~73 kg) | A0 = 5550 MBq / 48 h
+======================================================================================================
+
+[1] KIEM CHUAN HANG SO GAMMA (K-GAMMA SELF-CHECK)
+------------------------------------------------------------------------------------------------------
+  Trang thai kiem chuan  : PASS
+  So photon mo phong     : 1,000,000 (Tong yield = 1.05749 photon/decay)
+  Gamma_delta (Geant4)   : 0.05193 +/- 0.03% uGy*m^2/(MBq*h)
+  Gamma_delta (Chuan)    : 0.05220 uGy*m^2/(MBq*h) [ICRP 107 / Smith & Stabin 2012]
+  Sai lech so voi chuan  : -0.51%
+  Gamma_H*(10) (Geant4)  : 0.06581 uSv*m^2/(MBq*h) [Chuan ~0.065-0.066]
+  Gamma_tissue (CPE Edep): 0.05970 +/- 1.11% uGy*m^2/(MBq*h) [Chuan ~0.058]
+
+[2] SUAT LIEU HIEU DUNG TUC THOI TAI A0 = 5550 MBq THEO TUNG CAU HINH
+------------------------------------------------------------------------------------------------------
+  Cau hinh             Chieu     N_gamma   Gio Edep(uSv/h)    RE%     Hits |  TLE(uSv/h)    RE% TLE/Edep
+------------------------------------------------------------------------------------------------------
+  A2B_Bed_Bed          A->B    2,000,000 26.75      1.1017 33.60%      619 |      0.6816 17.14%    0.619
+  B2A_Bed_Bed          B->A    2,000,000 26.75      0.6768 16.13%      655 |      0.8174 18.54%    1.208
+  A2B_Bed_CorridorA    A->B      500,000  0.10     27.1272 16.67%     3665 |     22.5463  5.65%    0.831
+  B2A_Bed_CorridorA    B->A      500,000  0.10     19.2741 13.38%     4159 |     23.1505  8.89%    1.201
+  A2B_Bed_Sink         A->B      600,000  1.00     19.2824  8.43%     4095 |     21.8625  6.68%    1.134
+  B2A_Bed_Sink         B->A      600,000  1.00     31.7105 33.16%     4531 |     20.6431  8.06%    0.651
+  A2B_Bed_Sofa         A->B    1,000,000  5.00      0.9507 16.64%      448 |      1.3832 19.49%    1.455
+  B2A_Bed_Sofa         B->A    1,000,000  5.00      1.1129 20.46%      547 |      1.5109 27.67%    1.358
+  A2B_Bed_WC           A->B      600,000  1.60      0.2443 40.90%       72 |      0.4765 44.55%    1.950
+  B2A_Bed_WC           B->A      600,000  1.60      0.1677 48.41%       87 |      0.3076 58.45%    1.834
+  A2B_CorridorB_Bed    A->B      500,000  0.20     23.1866 11.66%     4422 |     25.6578  9.15%    1.107
+  B2A_CorridorB_Bed    B->A      500,000  0.20     29.8782 16.84%     3558 |     24.7089  7.19%    0.827
+  A2B_CorridorB_Sofa   A->B      500,000  0.20    102.3581  9.86%     9494 |    105.5037  5.00%    1.031
+  B2A_CorridorB_Sofa   B->A      500,000  0.20     99.9464 10.65%    10838 |     97.1325  4.58%    0.972
+  A2B_Sink_Bed         A->B      600,000  1.00      2.5338 15.11%      993 |      4.2539 19.05%    1.679
+  B2A_Sink_Bed         B->A      600,000  1.00      2.6526 19.06%      712 |      3.4167 13.26%    1.288
+  A2B_Sofa_Bed         A->B    1,000,000  5.00      1.1614 20.17%      604 |      1.4450 15.11%    1.244
+  B2A_Sofa_Bed         B->A    1,000,000  5.00      1.2545 24.85%      493 |      1.1290 12.69%    0.900
+  A2B_Sofa_CorridorA   A->B      500,000  0.20     93.4454  9.48%    10442 |     86.7962  4.57%    0.929
+  B2A_Sofa_CorridorA   B->A      500,000  0.20     90.4920  9.43%     8944 |     93.2507  5.58%    1.030
+  A2B_Sofa_Sofa        A->B    1,500,000  4.00     12.3639  6.79%     4095 |     12.7492  4.50%    1.031
+  B2A_Sofa_Sofa        B->A    1,500,000  4.00     12.8417  9.14%     4074 |     13.5160  4.82%    1.053
+  A2B_Sofa_WC          A->B      600,000  0.40      0.1850 42.32%       77 |      0.5923 40.41%    3.202
+  B2A_Sofa_WC          B->A      600,000  0.40      0.1436 37.20%       77 |      0.1978 41.31%    1.377
+  A2B_WC_Bed           A->B      600,000  1.80      4.1794 21.05%      887 |      4.5535 26.71%    1.090
+  B2A_WC_Bed           B->A      600,000  1.80      3.7080 23.66%      615 |      4.4445 19.40%    1.199
+  A2B_WC_Sofa          A->B      600,000  0.75      2.7373 26.42%      670 |      2.4878 16.31%    0.909
+  B2A_WC_Sofa          B->A      600,000  0.75      2.5045 27.18%      579 |      2.8580 16.21%    1.141
+
+[3] TONG LIEU HIEU DUNG TICH LUY TRONG 48 GIO (OPTION B: THOI GIAN THUC vs OPTION A: TINH)
+    Tong thoi gian lich sinh hoat: 48.00 h
+------------------------------------------------------------------------------------------------------
+
+  >> DTC THW Mono-exp (Lee & Park 2010, T_eff = 16.0 h)
+     Hoat do tich phan A_tilde(48h) = 4.0355e+14 Bq*s (Tich phan = 20.198 h)
+     [A -> B] Analog Edep | Option B:   79.45 +/- 4.52 uSv (5.69%)  | Option A:   70.63 +/- 4.70 uSv
+     [A -> B] TLE Kerma   | Option B:   80.18 +/- 2.36 uSv (2.95%)  | Option A:   70.02 +/- 2.22 uSv  (TLE vs Edep: +0.93%)
+     [B -> A] Analog Edep | Option B:   83.07 +/- 6.52 uSv (7.85%)  | Option A:   71.76 +/- 5.26 uSv
+     [B -> A] TLE Kerma   | Option B:   81.01 +/- 2.60 uSv (3.21%)  | Option A:   71.21 +/- 2.52 uSv  (TLE vs Edep: -2.47%)
+
+  >> Physical Decay Only (NO biological clearance, T_1/2 = 8.0228 d = 192.5472 h, ICRP 107) [PRIMARY]
+     Hoat do tich phan A_tilde(48h) = 8.8075e+14 Bq*s (Tich phan = 44.082 h)
+     [A -> B] Analog Edep | Option B:  155.69 +/- 10.21 uSv (6.56%)  | Option A:  154.15 +/- 10.25 uSv
+     [A -> B] TLE Kerma   | Option B:  154.65 +/- 4.86 uSv (3.15%)  | Option A:  152.81 +/- 4.84 uSv  (TLE vs Edep: -0.67%)
+              Dong gop chinh (Edep, Opt B): Sofa_Sofa: 46.23 uSv (29.7%), Bed_Bed: 26.81 uSv (17.2%), CorridorB_Sofa: 18.99 uSv (12.2%), Bed_Sink: 18.20 uSv (11.7%), Sofa_CorridorA: 17.13 uSv (11.0%)
+     [B -> A] Analog Edep | Option B:  158.68 +/- 11.74 uSv (7.40%)  | Option A:  156.62 +/- 11.49 uSv
+     [B -> A] TLE Kerma   | Option B:  157.16 +/- 5.50 uSv (3.50%)  | Option A:  155.42 +/- 5.49 uSv  (TLE vs Edep: -0.95%)
+              Dong gop chinh (Edep, Opt B): Sofa_Sofa: 48.02 uSv (30.3%), Bed_Sink: 29.93 uSv (18.9%), CorridorB_Sofa: 18.54 uSv (11.7%), Sofa_CorridorA: 16.59 uSv (10.5%), Bed_Bed: 16.47 uSv (10.4%)
+
+  >> Constant Activity Upper Bound (A(t) = A0 = const, no decay)
+     Hoat do tich phan A_tilde(48h) = 9.5904e+14 Bq*s (Tich phan = 48.000 h)
+     [A -> B] Analog Edep | Option B:  167.85 +/- 11.16 uSv (6.65%)  | Option A:  167.85 +/- 11.16 uSv
+     [A -> B] TLE Kerma   | Option B:  166.39 +/- 5.27 uSv (3.17%)  | Option A:  166.39 +/- 5.27 uSv  (TLE vs Edep: -0.87%)
+     [B -> A] Analog Edep | Option B:  170.54 +/- 12.51 uSv (7.33%)  | Option A:  170.54 +/- 12.51 uSv
+     [B -> A] TLE Kerma   | Option B:  169.24 +/- 5.98 uSv (3.53%)  | Option A:  169.24 +/- 5.98 uSv  (TLE vs Edep: -0.76%)
+
+======================================================================================================
+  Ghi chu tham chieu an toan buc xa (IAEA SSG-46 / ICRP 103):
+  - Gioi han lieu cong chung: 1000 uSv/nam (1 mSv/nam); rang buoc dien hinh: 300 uSv/dot.
+======================================================================================================

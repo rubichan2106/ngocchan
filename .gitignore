@@ -1,0 +1,66 @@
+# Build directories (CMake / Ninja / Visual Studio)
+build/
+build_*/
+out/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# CMake & Ninja generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+build.ninja
+.ninja_deps
+.ninja_log
+install_manifest.txt
+
+# Compiled C++ binaries & objects
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+
+# Geant4 visualization, random seeds & large simulation outputs
+g4_*.wrl
+g4_*.prim
+g4_*.eps
+*.wrl
+*.prim
+*.heprep
+*.root
+*.rndm
+ICRPdata/
+ICRPdata.tar.gz
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Microsoft Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# IDE & OS metadata
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,2 @@
+n_photons,total_yield,n_decays,gamma_delta_sim,gamma_delta_err_pct,gamma_delta_analytical,gamma_delta_ref,diff_ref_pct,gamma_hstar10_sim,gamma_tissue_cpe_sim,gamma_tissue_err_pct,verdict
+1000000,1.05749,945635,0.0519327,0.0310342,0.051926,0.0522,-0.511973,0.0658067,0.0597033,1.11114,PASS

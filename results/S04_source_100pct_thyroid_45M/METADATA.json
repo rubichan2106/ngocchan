@@ -1,0 +1,37 @@
+{
+  "scenario_id": "S04_source_100pct_thyroid_45M",
+  "category": "source",
+  "archived_at": "2026-12-21 22:30:47",
+  "note": "Tap trung 100% hoat do I-131 tai tuyen giap trong hinh nom nguon (bo chia 5 co quan theo ty le), giu nguyen dao thai sinh hoc va moi thong so khac cua S01; 45.4 trieu photon.",
+  "parameters": {
+    "room_geometry": "Main 4770x4170 mm (A=2485 > B=2285), WC 1475x1500 mm (wall centerlines), H=3000 mm",
+    "shielding": "All walls/partition/floor/ceiling: 200 mm G4_CONCRETE (rho=2.30 g/cm3); Main door 3 mm Pb; WC door 40 mm wood",
+    "phantom": "Male BuiltinVoxel 2x2x5 mm^3 (Skin ~2 mm: 3.56 kg stand / 4.08 kg sit; Total: 71.88 / 70.92 kg)",
+    "source": "Full 23-line I-131 ICRP 107 (Y=1.05749); 100% activity localized in Thyroid inside source phantom (0% bladder/stomach/salivary/wholeBody)",
+    "macro_file": "macros/run_S04_100pct_thyroid.mac",
+    "schedule_file": "data/schedule_48h.json",
+    "n_configs": 28,
+    "n_organ_csvs": 28,
+    "total_room_photons": 44400000,
+    "kgamma_photons": 1000000,
+    "total_photons": 45400000
+  },
+  "kgamma_validation": {
+    "verdict": "PASS",
+    "gamma_delta_sim": "0.0519277",
+    "diff_ref_pct": "-0.521728",
+    "gamma_hstar10_sim": "0.0658009",
+    "gamma_tissue_cpe_sim": "0.0582082"
+  },
+  "primary_48h_results_OptionB": {
+    "model_id": "THW_LeePark_16h",
+    "A_to_B_edep_uSv": "72.291",
+    "A_to_B_edep_err_uSv": "4.426",
+    "A_to_B_tle_uSv": "72.320",
+    "A_to_B_tle_err_uSv": "2.205",
+    "B_to_A_edep_uSv": "70.497",
+    "B_to_A_edep_err_uSv": "3.763",
+    "B_to_A_tle_uSv": "71.313",
+    "B_to_A_tle_err_uSv": "2.164"
+  }
+}

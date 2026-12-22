@@ -1,0 +1,40 @@
+# =============================================================================
+# 3D Interactive Visualization Macro (Isolation Room: 200 mm Concrete, H = 3 m)
+# =============================================================================
+/sim/mode room
+/phantom/mode ICRP110
+/phantom/sex male
+/room/concreteDensity 2.30
+/room/sourcePatient A
+/room/patientA bed
+/room/patientB sofa
+/sim/configName Vis_Preview
+
+# Organ-weighted I-131 source distribution inside Source Patient (DTC 150 mCi)
+/source/thyroidWeight 0.15
+/source/bladderWeight 0.15
+/source/stomachWeight 0.05
+/source/salivaryWeight 0.05
+/source/wholeBodyWeight 0.60
+
+/run/initialize
+
+# Open OpenGL viewer (Qt/Win32)
+/vis/open OGL 1000x750-0+0
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 55 245 deg
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/targetPoint 2.4 1.8 1.2 m
+/vis/viewer/zoom 1.4
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+
+# Visualize I-131 gamma tracks (yellow = gamma, cyan = e-)
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set gamma yellow
+/vis/modeling/trajectories/drawByParticleID-0/set e- cyan
+/vis/scene/endOfEventAction accumulate 50
+
+# Fire 50 photons from Patient A to visualize propagation across 200 mm concrete wall
+/run/beamOn 50

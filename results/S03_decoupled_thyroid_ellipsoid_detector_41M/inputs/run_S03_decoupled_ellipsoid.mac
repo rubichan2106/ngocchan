@@ -1,0 +1,47 @@
+# =============================================================================
+# Scenario S03: Decoupled Verification Model (MCNP-style Fixed Source -> Moving Detector)
+# - Source: Thyroid-equivalent tissue ellipsoid (22 x 13 x 17 mm, V = 20.37 cm^3, no body)
+# - Target: 6 simultaneous non-perturbing spherical air detectors (R = 150 mm)
+#           scoring Air Kerma K_air, H*(10) [ICRP 74], and E_ISO [ICRP 74/116]
+# - Room: 4770 x 4170 mm (A=2485 > B=2285), WC 1475 x 1500 mm, concrete 200 mm
+# - 10,000,000 photons per source placement x 4 placements + 1,000,000 K-gamma = 41M photons
+# =============================================================================
+/run/numberOfThreads 16
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 20261221 3003
+
+# --- STEP 1: K-GAMMA SELF-CHECK ---
+/sim/mode kgamma
+/run/initialize
+/run/beamOn 1000000
+
+# --- STEP 2: DECOUPLED ROOM (Fixed Thyroid Ellipsoid Source -> 6 Moving Detector Points) ---
+/sim/mode decoupled
+/room/concreteDensity 2.30
+
+# Run 1: Source A fixed at Bed A -> Target B detectors
+/room/sourcePatient A
+/room/patientA bed
+/sim/configName S03_A2B_SrcBedA
+/run/initialize
+/run/beamOn 10000000
+
+# Run 2: Source A fixed at Sofa A -> Target B detectors
+/room/sourcePatient A
+/room/patientA sofa
+/sim/configName S03_A2B_SrcSofaA
+/run/beamOn 10000000
+
+# Run 3: Source B fixed at Bed B -> Target A detectors
+/room/sourcePatient B
+/room/patientB bed
+/sim/configName S03_B2A_SrcBedB
+/run/beamOn 10000000
+
+# Run 4: Source B fixed at Sofa B -> Target A detectors
+/room/sourcePatient B
+/room/patientB sofa
+/sim/configName S03_B2A_SrcSofaB
+/run/beamOn 10000000

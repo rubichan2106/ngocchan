@@ -1,0 +1,43 @@
+{
+  "scenario_id": "S03_decoupled_thyroid_ellipsoid_detector_41M",
+  "category": "verification_decoupled",
+  "archived_at": "2026-12-21 19:31:18",
+  "note": "Kich ban kiem chung tach roi (MCNP-style): 1 nguoi la nguon elip tuong duong tuyen giap (20.37 cm^3, bo qua tu the/tu hap thu co the), nguoi kia la dau do cau khong khi R=150 mm do H*(10), E_ISO, K_air tai 6 vi tri. Tinh day du 3 quy luat: Hang so, Vat ly (8.0228 d), Hieu dung (16.0 h).",
+  "parameters": {
+    "room_geometry": "Main 4770x4170 mm (A=2485 > B=2285), WC 1475x1500 mm (wall centerlines), H=3000 mm",
+    "shielding": "All walls/partition/floor/ceiling: 200 mm G4_CONCRETE (rho=2.30 g/cm3); Main door 3 mm Pb; WC door 40 mm wood",
+    "source_model": "Thyroid-equivalent tissue ellipsoid (semi-axes 22x13x17 mm, V=20.37 cm^3, G4_TISSUE_SOFT_ICRP), full 23-line I-131 ICRP 107 spectrum",
+    "detector_model": "6 simultaneous spherical air detectors (R=150 mm, V=14,137 cm^3), track-length fluence -> K_air, H*(10) [ICRP 74], E_ISO [ICRP 74/116]",
+    "total_photons": 41000000
+  },
+  "kgamma_validation": {
+    "verdict": "PASS",
+    "gamma_delta_sim": "0.051955",
+    "diff_ref_pct": "-0.469325"
+  },
+  "headline_S03a_FixedBed_OwnRoomWC": {
+    "ConstA0_48h_Hstar10_uSv": {
+      "A_to_B": "171.290",
+      "B_to_A": "267.559",
+      "asym_pct": "+56.20"
+    },
+    "PhysDecay_Hstar10_uSv": {
+      "A_to_B": "157.308",
+      "B_to_A": "245.719",
+      "asym_pct": "+56.20"
+    },
+    "Teff_16h_Hstar10_uSv": {
+      "A_to_B": "72.076",
+      "B_to_A": "112.585",
+      "asym_pct": "+56.20"
+    },
+    "PhysDecay_Eiso_uSv": {
+      "A_to_B": "72.591",
+      "B_to_A": "121.451"
+    },
+    "Teff_16h_Eiso_uSv": {
+      "A_to_B": "33.260",
+      "B_to_A": "55.647"
+    }
+  }
+}

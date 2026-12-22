@@ -1,0 +1,173 @@
+# =============================================================================
+# Scenario S02: Physical Decay Only (T_1/2 = 8.0228 d = 192.5472 h, NO biological clearance)
+# All geometry, material, phantom (male 2x2x5 mm, ~2 mm skin), and source params identical to S01.
+# Reduced photon count (~23.2M total photons on 16 threads -> ~4 minutes runtime).
+# =============================================================================
+/run/numberOfThreads 16
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 20261221 2002
+
+# --- STEP 1: K-GAMMA SELF-CHECK ---
+/sim/mode kgamma
+/run/initialize
+/run/beamOn 1000000
+
+# --- STEP 2: ISOLATION ROOM (ALL WALLS = 200 mm CONCRETE, H = 3000 mm) ---
+/sim/mode room
+/phantom/mode BuiltinVoxel
+/phantom/sex male
+/room/concreteDensity 2.30
+
+# Organ-weighted I-131 source distribution (identical to S01)
+/source/thyroidWeight 0.15
+/source/bladderWeight 0.15
+/source/stomachWeight 0.05
+/source/salivaryWeight 0.05
+/source/wholeBodyWeight 0.60
+
+# --- Direction A -> B ---
+/room/sourcePatient A
+/room/patientA bed
+/room/patientB bed
+/sim/configName A2B_Bed_Bed
+/run/initialize
+/run/beamOn 2000000
+
+/room/patientA sofa
+/room/patientB bed
+/sim/configName A2B_Sofa_Bed
+/run/beamOn 1000000
+
+/room/patientA bed
+/room/patientB sofa
+/sim/configName A2B_Bed_Sofa
+/run/beamOn 1000000
+
+/room/patientA sofa
+/room/patientB sofa
+/sim/configName A2B_Sofa_Sofa
+/run/beamOn 1500000
+
+/room/patientA wc
+/room/patientB bed
+/sim/configName A2B_WC_Bed
+/run/beamOn 600000
+
+/room/patientA bed
+/room/patientB wc
+/sim/configName A2B_Bed_WC
+/run/beamOn 600000
+
+/room/patientA wc
+/room/patientB sofa
+/sim/configName A2B_WC_Sofa
+/run/beamOn 600000
+
+/room/patientA sofa
+/room/patientB wc
+/sim/configName A2B_Sofa_WC
+/run/beamOn 600000
+
+/room/patientA sink
+/room/patientB bed
+/sim/configName A2B_Sink_Bed
+/run/beamOn 600000
+
+/room/patientA bed
+/room/patientB sink
+/sim/configName A2B_Bed_Sink
+/run/beamOn 600000
+
+/room/patientA corridorB
+/room/patientB bed
+/sim/configName A2B_CorridorB_Bed
+/run/beamOn 500000
+
+/room/patientA bed
+/room/patientB corridorA
+/sim/configName A2B_Bed_CorridorA
+/run/beamOn 500000
+
+/room/patientA corridorB
+/room/patientB sofa
+/sim/configName A2B_CorridorB_Sofa
+/run/beamOn 500000
+
+/room/patientA sofa
+/room/patientB corridorA
+/sim/configName A2B_Sofa_CorridorA
+/run/beamOn 500000
+
+# --- Direction B -> A ---
+/room/sourcePatient B
+/room/patientA bed
+/room/patientB bed
+/sim/configName B2A_Bed_Bed
+/run/beamOn 2000000
+
+/room/patientA sofa
+/room/patientB bed
+/sim/configName B2A_Sofa_Bed
+/run/beamOn 1000000
+
+/room/patientA bed
+/room/patientB sofa
+/sim/configName B2A_Bed_Sofa
+/run/beamOn 1000000
+
+/room/patientA sofa
+/room/patientB sofa
+/sim/configName B2A_Sofa_Sofa
+/run/beamOn 1500000
+
+/room/patientA wc
+/room/patientB bed
+/sim/configName B2A_WC_Bed
+/run/beamOn 600000
+
+/room/patientA bed
+/room/patientB wc
+/sim/configName B2A_Bed_WC
+/run/beamOn 600000
+
+/room/patientA wc
+/room/patientB sofa
+/sim/configName B2A_WC_Sofa
+/run/beamOn 600000
+
+/room/patientA sofa
+/room/patientB wc
+/sim/configName B2A_Sofa_WC
+/run/beamOn 600000
+
+/room/patientA sink
+/room/patientB bed
+/sim/configName B2A_Sink_Bed
+/run/beamOn 600000
+
+/room/patientA bed
+/room/patientB sink
+/sim/configName B2A_Bed_Sink
+/run/beamOn 600000
+
+/room/patientA corridorB
+/room/patientB bed
+/sim/configName B2A_CorridorB_Bed
+/run/beamOn 500000
+
+/room/patientA bed
+/room/patientB corridorA
+/sim/configName B2A_Bed_CorridorA
+/run/beamOn 500000
+
+/room/patientA corridorB
+/room/patientB sofa
+/sim/configName B2A_CorridorB_Sofa
+/run/beamOn 500000
+
+/room/patientA sofa
+/room/patientB corridorA
+/sim/configName B2A_Sofa_CorridorA
+/run/beamOn 500000

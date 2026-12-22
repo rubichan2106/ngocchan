@@ -1,0 +1,26 @@
+
+========================================================================
+         I-131 K-GAMMA (GAMMA CONSTANT) SELF-CHECK REPORT
+========================================================================
+  Simulated photons      : 2000000
+  Total photon yield/dec : 1.05749 (full ICRP 107 spectrum, 23 lines)
+  Equivalent I-131 decays: 1891269.1
+  1 m sphere crossings   : 1990271
+------------------------------------------------------------------------
+  [Method 1: Air Kerma Rate Constant Gamma_delta (delta = 20 keV)]
+    Geant4 Simulated     : 0.05191 +/- 0.00001 uGy*m^2/(MBq*h) (0.02%)
+    Analytical (ICRP 107): 0.05193 uGy*m^2/(MBq*h)
+    Literature Reference : 0.05220 uGy*m^2/(MBq*h) [Smith & Stabin 2012]
+    Diff vs Analytical   : -0.02%
+    Diff vs Literature   : -0.55%
+------------------------------------------------------------------------
+  [Method 1b: Ambient Dose Equivalent Constant Gamma_H*(10)]
+    Geant4 Simulated     : 0.06579 uSv*m^2/(MBq*h)
+    Analytical (ICRP 74) : 0.06580 uSv*m^2/(MBq*h) [Ref ~0.065-0.066]
+------------------------------------------------------------------------
+  [Method 2: Direct Edep in Soft-Tissue CPE Shell at R = 1.007 m]
+    Geant4 Simulated     : 0.05965 +/- 0.00047 uGy*m^2/(MBq*h) (0.79%)
+    Expected (~1.11*Kair): ~0.0580 uGy*m^2/(MBq*h)
+------------------------------------------------------------------------
+  VERDICT: PASS (Source spectrum, yield & dose units VERIFIED!)
+========================================================================

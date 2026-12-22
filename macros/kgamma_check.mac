@@ -1,0 +1,14 @@
+# =============================================================================
+# K-Gamma (Specific Gamma-Ray Constant) Self-Verification Macro
+# Verifies full I-131 ICRP 107 spectrum, photon yield normalization, and units
+# =============================================================================
+/run/numberOfThreads 4
+/sim/mode kgamma
+/run/initialize
+
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+# 1,000,000 photons -> <0.1% statistical error on Method 1, ~1-2% on Method 2
+/run/beamOn 1000000

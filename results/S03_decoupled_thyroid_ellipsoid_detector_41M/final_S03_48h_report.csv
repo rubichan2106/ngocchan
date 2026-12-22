@@ -1,0 +1,25 @@
+variant,decay_model,direction,hstar10_uSv,hstar10_err_uSv,eiso_uSv,eiso_err_uSv,kair_uGy,kair_err_uGy,asym_B2A_vs_A2B_pct
+S03a_FixedBed_OwnRoomWC,ConstA0_48h,A -> B,171.290,4.380,79.043,2.393,117.367,3.235,+0.00
+S03a_FixedBed_OwnRoomWC,ConstA0_48h,B -> A,267.559,4.330,132.246,2.339,189.430,3.181,+56.20
+S03a_FixedBed_OwnRoomWC,PhysDecay_8.0228d,A -> B,157.308,4.023,72.591,2.198,107.787,2.971,+0.00
+S03a_FixedBed_OwnRoomWC,PhysDecay_8.0228d,B -> A,245.719,3.977,121.451,2.148,173.967,2.921,+56.20
+S03a_FixedBed_OwnRoomWC,Teff_16.0h,A -> B,72.076,1.843,33.260,1.007,49.387,1.361,+0.00
+S03a_FixedBed_OwnRoomWC,Teff_16.0h,B -> A,112.585,1.822,55.647,0.984,79.710,1.338,+56.20
+S03a_FixedBed_OwnRoomWC,Teff_16.5h,A -> B,73.638,1.883,33.981,1.029,50.457,1.391,+0.00
+S03a_FixedBed_OwnRoomWC,Teff_16.5h,B -> A,115.025,1.862,56.853,1.006,81.437,1.367,+56.20
+S03b_BedSofa_OwnRoomWC,ConstA0_48h,A -> B,299.180,3.827,144.291,2.098,208.956,2.832,+0.00
+S03b_BedSofa_OwnRoomWC,ConstA0_48h,B -> A,391.388,3.739,195.226,2.031,278.240,2.755,+30.82
+S03b_BedSofa_OwnRoomWC,PhysDecay_8.0228d,A -> B,274.759,3.515,132.513,1.927,191.899,2.601,+0.00
+S03b_BedSofa_OwnRoomWC,PhysDecay_8.0228d,B -> A,359.439,3.434,179.290,1.866,255.528,2.530,+30.82
+S03b_BedSofa_OwnRoomWC,Teff_16.0h,A -> B,125.891,1.610,60.716,0.883,87.926,1.192,+0.00
+S03b_BedSofa_OwnRoomWC,Teff_16.0h,B -> A,164.690,1.573,82.148,0.855,117.080,1.159,+30.82
+S03b_BedSofa_OwnRoomWC,Teff_16.5h,A -> B,128.619,1.645,62.031,0.902,89.831,1.217,+0.00
+S03b_BedSofa_OwnRoomWC,Teff_16.5h,B -> A,168.259,1.607,83.928,0.873,119.617,1.184,+30.82
+S03c_FixedBed_WithSinkSchedule,ConstA0_48h,A -> B,271.099,4.595,132.249,2.518,191.278,3.398,+0.00
+S03c_FixedBed_WithSinkSchedule,ConstA0_48h,B -> A,255.584,4.325,125.265,2.324,180.206,3.168,-5.72
+S03c_FixedBed_WithSinkSchedule,PhysDecay_8.0228d,A -> B,248.970,4.220,121.454,2.312,175.664,3.121,+0.00
+S03c_FixedBed_WithSinkSchedule,PhysDecay_8.0228d,B -> A,234.721,3.972,115.040,2.135,165.496,2.909,-5.72
+S03c_FixedBed_WithSinkSchedule,Teff_16.0h,A -> B,114.075,1.933,55.648,1.059,80.487,1.430,+0.00
+S03c_FixedBed_WithSinkSchedule,Teff_16.0h,B -> A,107.546,1.820,52.710,0.978,75.828,1.333,-5.72
+S03c_FixedBed_WithSinkSchedule,Teff_16.5h,A -> B,116.547,1.975,56.854,1.082,82.231,1.461,+0.00
+S03c_FixedBed_WithSinkSchedule,Teff_16.5h,B -> A,109.877,1.859,53.852,0.999,77.471,1.362,-5.72

@@ -1,0 +1,37 @@
+{
+  "scenario_id": "S02_biokinetics_physical_decay_only_23M",
+  "category": "biokinetics",
+  "archived_at": "2026-12-21 18:11:00",
+  "note": "Bo qua dao thai sinh hoc, chi giu suy giam phong xa vat ly I-131 (T1/2 = 8.0228 ngay = 192.547 h). Giu nguyen hinh hoc, vat lieu, hinh nom nam 2x2x5 mm va lich 48h; giam so hat xuong 23.2 trieu photon (~3 phut).",
+  "parameters": {
+    "room_geometry": "Main 4770x4170 mm (A=2485 > B=2285), WC 1475x1500 mm (wall centerlines), H=3000 mm",
+    "shielding": "All walls/partition/floor/ceiling: 200 mm G4_CONCRETE (rho=2.30 g/cm3); Main door 3 mm Pb; WC door 40 mm wood",
+    "phantom": "Male BuiltinVoxel 2x2x5 mm^3 (Skin ~2 mm: 3.56 kg stand / 4.08 kg sit; Total: 71.88 / 70.92 kg)",
+    "source": "Full 23-line I-131 ICRP 107 (Y=1.05749); Organ weights: 15% thyroid, 15% bladder, 5% stomach, 5% salivary, 60% whole-body",
+    "macro_file": "macros/run_S02_physical_decay.mac",
+    "schedule_file": "data/schedule_48h.json",
+    "n_configs": 28,
+    "n_organ_csvs": 28,
+    "total_room_photons": 22200000,
+    "kgamma_photons": 1000000,
+    "total_photons": 23200000
+  },
+  "kgamma_validation": {
+    "verdict": "PASS",
+    "gamma_delta_sim": "0.0519327",
+    "diff_ref_pct": "-0.511973",
+    "gamma_hstar10_sim": "0.0658067",
+    "gamma_tissue_cpe_sim": "0.0597033"
+  },
+  "primary_48h_results_OptionB": {
+    "model_id": "PhysDecay_8.0228d",
+    "A_to_B_edep_uSv": "155.689",
+    "A_to_B_edep_err_uSv": "10.206",
+    "A_to_B_tle_uSv": "154.647",
+    "A_to_B_tle_err_uSv": "4.865",
+    "B_to_A_edep_uSv": "158.679",
+    "B_to_A_edep_err_uSv": "11.745",
+    "B_to_A_tle_uSv": "157.164",
+    "B_to_A_tle_err_uSv": "5.501"
+  }
+}

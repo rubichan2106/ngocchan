@@ -1,0 +1,7 @@
+biokinetic_model,cum_activity_Bqs,direction,optionB_edep_uSv,optionB_edep_err_uSv,optionA_edep_uSv,optionA_edep_err_uSv,optionB_tle_uSv,optionB_tle_err_uSv,optionA_tle_uSv,optionA_tle_err_uSv,kgamma_verdict,kgamma_sim_uGy_m2_MBq_h
+THW_LeePark_16h,4.0355e+14,A -> B,79.446,4.523,70.631,4.698,80.183,2.364,70.016,2.219,PASS,0.0519327
+THW_LeePark_16h,4.0355e+14,B -> A,83.068,6.521,71.762,5.263,81.013,2.604,71.213,2.516,PASS,0.0519327
+PhysDecay_8.0228d,8.8075e+14,A -> B,155.689,10.206,154.152,10.253,154.647,4.865,152.811,4.844,PASS,0.0519327
+PhysDecay_8.0228d,8.8075e+14,B -> A,158.679,11.745,156.620,11.486,157.164,5.501,155.423,5.490,PASS,0.0519327
+ConstA0_UpperBound,9.5904e+14,A -> B,167.854,11.165,167.854,11.165,166.394,5.274,166.394,5.274,PASS,0.0519327
+ConstA0_UpperBound,9.5904e+14,B -> A,170.542,12.507,170.542,12.507,169.238,5.978,169.238,5.978,PASS,0.0519327

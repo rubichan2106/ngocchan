@@ -1,0 +1,177 @@
+# =============================================================================
+# Scenario S04: 100% Activity Concentrated in Thyroid (NO 5-organ splitting)
+# - Source weights: Thyroid = 1.00, Bladder = 0, Stomach = 0, Salivary = 0, WholeBody = 0
+# - All other parameters IDENTICAL to S01:
+#     Room 4770x4170 (A=2485 > B=2285), WC 1475x1500, Concrete 200 mm full height 3 m
+#     Male BuiltinVoxel 2x2x5 mm^3 (Skin ~2 mm: 3.56-4.08 kg, Total 71-72 kg)
+#     Full 23-line I-131 spectrum, 28 paired configs, real-time 48h schedule + biokinetics
+# - 45,400,000 total photons on 16 threads (~6-7 min runtime)
+# =============================================================================
+/run/numberOfThreads 16
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/random/setSeeds 20261221 4004
+
+# --- STEP 1: K-GAMMA SELF-CHECK ---
+/sim/mode kgamma
+/run/initialize
+/run/beamOn 1000000
+
+# --- STEP 2: ISOLATION ROOM (ALL WALLS = 200 mm CONCRETE, H = 3000 mm) ---
+/sim/mode room
+/phantom/mode BuiltinVoxel
+/phantom/sex male
+/room/concreteDensity 2.30
+
+# 100% of I-131 activity localized in Thyroid inside source phantom
+/source/thyroidWeight 1.00
+/source/bladderWeight 0.00
+/source/stomachWeight 0.00
+/source/salivaryWeight 0.00
+/source/wholeBodyWeight 0.00
+
+# --- Direction A -> B ---
+/room/sourcePatient A
+/room/patientA bed
+/room/patientB bed
+/sim/configName A2B_Bed_Bed
+/run/initialize
+/run/beamOn 4000000
+
+/room/patientA sofa
+/room/patientB bed
+/sim/configName A2B_Sofa_Bed
+/run/beamOn 2000000
+
+/room/patientA bed
+/room/patientB sofa
+/sim/configName A2B_Bed_Sofa
+/run/beamOn 2000000
+
+/room/patientA sofa
+/room/patientB sofa
+/sim/configName A2B_Sofa_Sofa
+/run/beamOn 3000000
+
+/room/patientA wc
+/room/patientB bed
+/sim/configName A2B_WC_Bed
+/run/beamOn 1200000
+
+/room/patientA bed
+/room/patientB wc
+/sim/configName A2B_Bed_WC
+/run/beamOn 1200000
+
+/room/patientA wc
+/room/patientB sofa
+/sim/configName A2B_WC_Sofa
+/run/beamOn 1200000
+
+/room/patientA sofa
+/room/patientB wc
+/sim/configName A2B_Sofa_WC
+/run/beamOn 1200000
+
+/room/patientA sink
+/room/patientB bed
+/sim/configName A2B_Sink_Bed
+/run/beamOn 1200000
+
+/room/patientA bed
+/room/patientB sink
+/sim/configName A2B_Bed_Sink
+/run/beamOn 1200000
+
+/room/patientA corridorB
+/room/patientB bed
+/sim/configName A2B_CorridorB_Bed
+/run/beamOn 1000000
+
+/room/patientA bed
+/room/patientB corridorA
+/sim/configName A2B_Bed_CorridorA
+/run/beamOn 1000000
+
+/room/patientA corridorB
+/room/patientB sofa
+/sim/configName A2B_CorridorB_Sofa
+/run/beamOn 1000000
+
+/room/patientA sofa
+/room/patientB corridorA
+/sim/configName A2B_Sofa_CorridorA
+/run/beamOn 1000000
+
+# --- Direction B -> A ---
+/room/sourcePatient B
+/room/patientA bed
+/room/patientB bed
+/sim/configName B2A_Bed_Bed
+/run/beamOn 4000000
+
+/room/patientA sofa
+/room/patientB bed
+/sim/configName B2A_Sofa_Bed
+/run/beamOn 2000000
+
+/room/patientA bed
+/room/patientB sofa
+/sim/configName B2A_Bed_Sofa
+/run/beamOn 2000000
+
+/room/patientA sofa
+/room/patientB sofa
+/sim/configName B2A_Sofa_Sofa
+/run/beamOn 3000000
+
+/room/patientA wc
+/room/patientB bed
+/sim/configName B2A_WC_Bed
+/run/beamOn 1200000
+
+/room/patientA bed
+/room/patientB wc
+/sim/configName B2A_Bed_WC
+/run/beamOn 1200000
+
+/room/patientA wc
+/room/patientB sofa
+/sim/configName B2A_WC_Sofa
+/run/beamOn 1200000
+
+/room/patientA sofa
+/room/patientB wc
+/sim/configName B2A_Sofa_WC
+/run/beamOn 1200000
+
+/room/patientA sink
+/room/patientB bed
+/sim/configName B2A_Sink_Bed
+/run/beamOn 1200000
+
+/room/patientA bed
+/room/patientB sink
+/sim/configName B2A_Bed_Sink
+/run/beamOn 1200000
+
+/room/patientA corridorB
+/room/patientB bed
+/sim/configName B2A_CorridorB_Bed
+/run/beamOn 1000000
+
+/room/patientA bed
+/room/patientB corridorA
+/sim/configName B2A_Bed_CorridorA
+/run/beamOn 1000000
+
+/room/patientA corridorB
+/room/patientB sofa
+/sim/configName B2A_CorridorB_Sofa
+/run/beamOn 1000000
+
+/room/patientA sofa
+/room/patientB corridorA
+/sim/configName B2A_Sofa_CorridorA
+/run/beamOn 1000000
